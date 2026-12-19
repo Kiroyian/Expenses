@@ -1,0 +1,359 @@
+:root {
+    color-scheme: light;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #1f2937;
+    background: #5913af;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    padding: 2rem 1rem;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+.tracker {
+    width: min(100%, 640px);
+    margin: 0 auto;
+    padding: 2rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 12px 32px rgb(15 23 42 / 8%);
+}
+
+.tracker-header {
+    margin-bottom: 1.5rem;
+}
+
+h1,
+h2,
+p {
+    margin-top: 0;
+}
+
+h1 {
+    margin-bottom: 0.25rem;
+    font-size: 1.75rem;
+}
+
+.tracker-header p {
+    margin-bottom: 0;
+    color: #6b7280;
+}
+
+.expense-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.7fr) auto;
+    align-items: end;
+    gap: 1rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.field {
+    display: grid;
+    gap: 0.4rem;
+}
+
+.field label {
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.field input {
+    width: 100%;
+    min-height: 42px;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+}
+
+.amount-input {
+    display: flex;
+    align-items: center;
+    min-height: 42px;
+    padding-left: 0.7rem;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    color: #6b7280;
+}
+
+.amount-input input {
+    min-width: 0;
+    border: 0;
+    outline: 0;
+}
+
+.amount-input:focus-within {
+    border-color: #2563eb;
+    outline: 3px solid rgb(37 99 235 / 16%);
+}
+
+.field > input:focus {
+    border-color: #2563eb;
+    outline: 3px solid rgb(37 99 235 / 16%);
+}
+
+button {
+    min-height: 40px;
+    padding: 0.5rem 0.8rem;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #fff;
+    color: #374151;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #f3f4f6;
+}
+
+button:focus-visible {
+    outline: 3px solid rgb(37 99 235 / 30%);
+    outline-offset: 2px;
+}
+
+.add-button {
+    border-color: #2563eb;
+    background: #2563eb;
+    color: #fff;
+    font-weight: 600;
+}
+
+.add-button:hover {
+    background: #1d4ed8;
+}
+
+.expenses {
+    padding-top: 1.5rem;
+}
+
+.target-box {
+    margin-top: 1.5rem;
+}
+
+.target-box input {
+    width: 100%;
+    min-height: 42px;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+}
+
+.target-box input:focus {
+    border-color: #2563eb;
+    outline: 3px solid rgb(37 99 235 / 16%);
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+h2 {
+    margin-bottom: 0;
+    font-size: 1.15rem;
+}
+
+.filters {
+    display: flex;
+    gap: 0.4rem;
+}
+
+.filters button {
+    min-height: 34px;
+    padding: 0.35rem 0.65rem;
+    font-size: 0.875rem;
+}
+
+.expense-list {
+    display: grid;
+    gap: 0.65rem;
+    margin: 1rem 0;
+    padding: 0;
+    list-style: none;
+}
+
+.expense-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.75rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+}
+
+.expense-list li span:first-child {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.expense-list li span:nth-child(2) {
+    color: #4b5563;
+    font-variant-numeric: tabular-nums;
+}
+
+.expense-list li button {
+    min-height: 34px;
+    padding: 0.35rem 0.6rem;
+    font-size: 0.875rem;
+}
+
+.done {
+    color: #6b7280;
+    text-decoration: line-through;
+}
+
+.total {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0;
+    padding-top: 1rem;
+    border-top: 1px solid #e5e7eb;
+}
+
+#total {
+    font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 560px) {
+    body {
+        padding: 1rem 0.75rem;
+    }
+
+    .tracker {
+        padding: 1.25rem;
+    }
+
+    .expense-form {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .add-button {
+        grid-column: 1 / -1;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .expense-list li {
+        flex-wrap: wrap;
+    }
+}
+
+.warning-banner {
+    margin-top: 0.75rem;
+    padding: 0.65rem 0.85rem;
+    border-radius: 6px;
+    background-color: #fef3c7;
+    border: 1px solid #f59e0b;
+    color: #92400e;
+    font-size: 0.9rem;
+}
+
+.warning-banner.exceeded {
+    background-color: #fee2e2;
+    border-color: #ef4444;
+    color: #991b1b;
+}
+
+.progress-wrapper {
+    margin-top: 0.85rem;
+}
+
+.progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.875rem;
+    margin-bottom: 0.35rem;
+}
+
+.progress-track {
+    width: 100%;
+    height: 12px;
+    background-color: #e5e7eb;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background-color: #2563eb;
+    border-radius: 999px;
+    transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.progress-fill.near-limit {
+    background-color: #f59e0b;
+}
+
+.progress-fill.over-limit {
+    background-color: #ef4444;
+}
+
+.borrow-panel {
+    margin-top: 0.85rem;
+    padding: 0.85rem 1rem;
+    border-radius: 8px;
+    border: 1px solid #fecaca;
+    background-color: #fff5f5;
+}
+
+.hidden {
+    display: none;
+}
+
+.borrow-panel h3 {
+    margin: 0 0 0.25rem;
+    font-size: 0.95rem;
+    color: #7f1d1d;
+}
+
+.borrow-hint {
+    margin: 0 0 0.65rem;
+    font-size: 0.85rem;
+    color: #555;
+}
+
+.borrow-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.borrow-controls select,
+.borrow-controls input {
+    padding: 0.4rem 0.55rem;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+}
+
+#add-borrow-btn {
+    padding: 0.45rem 0.8rem;
+     border: none;
+     border-radius: 6px;
+     background-color: #b91c1c;
+     color: #ffffff;
+     cursor: pointer;
+}
+
+.borrow-summary {
+    margin: 0.6rem 0 0;
+    font-size: 0.85rem;
+    color: #374151;
+}

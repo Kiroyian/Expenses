@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <main class="tracker">
+        <header class="tracker-header">
+            <h1>Expense Tracker</h1>
+            <p>Keep track of your expenses.</p>
+        </header>
+
+        <form id="expense-form" class="expense-form">
+            <div class="field">
+                <label for="title">Expense</label>
+                <input id="title" name="title" type="text" placeholder="e.g. Groceries" required>
+            </div>
+            <div class="field">
+                <label for="amount">Amount (USD)</label>
+                <div class="amount-input">
+                    <span aria-hidden="true">$</span>
+                    <input id="amount" name="amount" type="number" min="0" step="0.01" placeholder="0.00" required>
+                </div>
+            </div>
+            <button class="add-button" type="submit">Add expense</button>
+        </form>
+
+        <section class="expenses" aria-labelledby="expenses-heading">
+            <div class="section-heading">
+                <h2 id="expenses-heading">Expenses</h2>
+                <nav id="filters" class="filters" aria-label="Filter expenses">
+                    <button type="button" data-filter="all" aria-label="Show all expenses">All</button>
+                    <button type="button" data-filter="active" aria-label="Show active expenses">Active</button>
+                    <button type="button" data-filter="done" aria-label="Show completed expenses">Done</button>
+                </nav>
+            </div>
+            <ul id="expense-list" class="expense-list" aria-live="polite"></ul>
+            <p class="total">Total <strong id="total">$0.00</strong></p>
+        </section>
+
+        <div class="target-box field">
+            <label for="monthly-target">Monthly Target (USD)</label>
+            <input type="number" id="monthly-target" min="0" step="1" placeholder="e.g. 500">
+        </div>
+
+        <p id="target-warning" class="warning-banner" hidden></p>
+
+        <div class="progress-wrapper">
+            <div class="progress-meta">
+                <span id="progress-label">0% of target used</span>
+                <span id="progress-amounts">$0.00 / $0.00</span>
+            </div>
+            <div
+                class="progress-track"
+                role="progressbar"
+                aria-label="Monthly target progress"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0">
+                <div id="progress-fill" class="progress-fill" style="width: 0%;"></div>
+            </div>
+        </div>
+
+        <section id="borrow-panel" class="borrow-panel hidden" aria-label="Borrowing option">
+            <h3>Target reached - need extra funds?</h3>
+            <p class="borrow-hint">
+                Log a temporary borrow to cover expenses befor the end of the month.
+            </p>
+
+            <div class="borrow-controls">
+                <label for="borrow-source">Borrow from</label>
+                <select id="borrow-source">
+                    <option value="Friend">A friend</option>
+                    <option value="Family member">Family member</option>
+                    <option value="Others">Others</option>
+                </select>
+
+                <label for="borrow-amount">Amount</label>
+                <input id="borrow-amount"
+                type="number"
+                min="0"
+                step="0.01"
+                placeholder="0.00"
+                />
+
+                <button id="add-borrow-btn" type="button">Add Borrowed Funds</button>
+            </div>
+
+            <p id="borrow-summary" class="borrow-summary"></p>
+        </section>
+    </main>
+</body>
+</html>
